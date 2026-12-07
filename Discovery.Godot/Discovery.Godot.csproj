@@ -1,0 +1,17 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\src\Discovery.Domain\Discovery.Domain.csproj" />
+    <ProjectReference Include="..\src\Discovery.Physics\Discovery.Physics.csproj" />
+    <ProjectReference Include="..\src\Discovery.Instruments\Discovery.Instruments.csproj" />
+    <ProjectReference Include="..\src\Discovery.DiscoveryEngine\Discovery.DiscoveryEngine.csproj" />
+    <ProjectReference Include="..\src\Discovery.History\Discovery.History.csproj" />
+    <ProjectReference Include="..\src\Discovery.Content\Discovery.Content.csproj" />
+    <ProjectReference Include="..\src\Discovery.Agents\Discovery.Agents.csproj" />
+    <ProjectReference Include="..\src\Discovery.Persistence\Discovery.Persistence.csproj" />
+    <ProjectReference Include="..\src\Discovery.Exports\Discovery.Exports.csproj" />
+  </ItemGroup>
+</Project>

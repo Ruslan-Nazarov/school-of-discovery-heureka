@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Discovery.Domain\Discovery.Domain.csproj" />
+    <ProjectReference Include="..\Discovery.DiscoveryEngine\Discovery.DiscoveryEngine.csproj" />
+    <ProjectReference Include="..\Discovery.History\Discovery.History.csproj" />
+    <ProjectReference Include="..\Discovery.Content\Discovery.Content.csproj" />
+    <ProjectReference Include="..\Discovery.Persistence\Discovery.Persistence.csproj" />
+  </ItemGroup>
+</Project>

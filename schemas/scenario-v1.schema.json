@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "School of Discovery scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title_ru",
+    "era_year",
+    "strict_history",
+    "scientific_model_id",
+    "question_ru",
+    "apparatus_catalog_ids",
+    "controllable_variables",
+    "measurable_variables",
+    "source_refs",
+    "assumptions",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_.:-]+$"
+    },
+    "title_ru": {
+      "type": "string",
+      "minLength": 3
+    },
+    "title_en": {
+      "type": "string"
+    },
+    "era_year": {
+      "type": "integer",
+      "minimum": 1400,
+      "maximum": 2100
+    },
+    "strict_history": {
+      "type": "boolean"
+    },
+    "scientific_model_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_.:-]+$"
+    },
+    "question_ru": {
+      "type": "string",
+      "minLength": 10
+    },
+    "apparatus_catalog_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "controllable_variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "unit",
+          "minimum",
+          "maximum"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "default": {
+            "type": "number"
+          },
+          "historical_name": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "measurable_variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "unit"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_.:-]+$"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "evidence_level"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "evidence_level": {
+            "enum": [
+              "primary",
+              "academic",
+              "museum",
+              "secondary",
+              "reconstruction"
+            ]
+          },
+          "claim": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "out_of_sample",
+        "minimum_alternatives",
+        "minimum_repeats"
+      ],
+      "properties": {
+        "out_of_sample": {
+          "type": "boolean"
+        },
+        "minimum_alternatives": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "minimum_repeats": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "content_license": {
+      "type": "string"
+    },
+    "availability_notes": {
+      "type": "string"
+    }
+  }
+}

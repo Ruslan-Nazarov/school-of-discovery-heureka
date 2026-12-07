@@ -1,0 +1,9 @@
+DOCUMENT CHECK: PASS 13
+CATALOG CHECK: PASS 24 distinct experiments
+JSON SCHEMA CHECK: PASS 5
+SCIENCE TESTS: PASS (6 checks)
+Pendulum T(3°)=2.006753 s; T(60°)=2.153242 s; increase=7.30%
+Hidden gravity changed to 7.4; inferred exponent p=0.4999; winner p=0.50; holdout MAE=0.00182s
+RESEARCH AGENT REFERENCE: PASS
+WROTE /mnt/data/Школа_открытий_пакет_разработки/reference/reference_run_output.json
+PACKAGE VALIDATION: PASS

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>Discovery.Desktop</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Discovery.Domain\Discovery.Domain.csproj" />
+    <ProjectReference Include="..\Discovery.Physics\Discovery.Physics.csproj" />
+    <ProjectReference Include="..\Discovery.Instruments\Discovery.Instruments.csproj" />
+    <ProjectReference Include="..\Discovery.DiscoveryEngine\Discovery.DiscoveryEngine.csproj" />
+    <ProjectReference Include="..\Discovery.History\Discovery.History.csproj" />
+    <ProjectReference Include="..\Discovery.Content\Discovery.Content.csproj" />
+    <ProjectReference Include="..\Discovery.Agents\Discovery.Agents.csproj" />
+    <ProjectReference Include="..\Discovery.Persistence\Discovery.Persistence.csproj" />
+    <ProjectReference Include="..\Discovery.Exports\Discovery.Exports.csproj" />
+  </ItemGroup>
+</Project>

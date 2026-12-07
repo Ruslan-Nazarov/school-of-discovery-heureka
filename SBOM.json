@@ -1,0 +1,28 @@
+{
+  "bomFormat": "CycloneDX-lite",
+  "specVersion": "1.5",
+  "component": {
+    "name": "SchoolOfDiscovery",
+    "version": "1.0.0",
+    "type": "application",
+    "license": "Proprietary / Project Deliverable"
+  },
+  "dependencies": [
+    { "name": "Microsoft.NETCore.App.Runtime.win-x64", "version": "10.0.14", "license": "MIT", "scope": "runtime" },
+    { "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64", "version": "10.0.14", "license": "MIT", "scope": "runtime" },
+    { "name": "Microsoft.Data.Sqlite", "version": "10.0.14", "license": "MIT", "scope": "runtime" },
+    { "name": "SQLitePCLRaw.bundle_e_sqlite3", "version": "2.1.11", "license": "Apache-2.0", "scope": "runtime" },
+    { "name": "e_sqlite3", "version": "3.x", "license": "Public-Domain", "scope": "runtime" },
+    { "name": "xunit", "version": "2.9.3", "license": "Apache-2.0", "scope": "test" },
+    { "name": "xunit.runner.visualstudio", "version": "3.1.4", "license": "Apache-2.0", "scope": "test" },
+    { "name": "Microsoft.NET.Test.Sdk", "version": "17.14.1", "license": "MIT", "scope": "test" },
+    { "name": "coverlet.collector", "version": "6.0.4", "license": "MIT", "scope": "test" }
+  ],
+  "assets_policy": {
+    "graphics": "100% procedural vector rendering (no external copyrighted images)",
+    "audio": "100% procedural PCM WAV synthesis (no external copyrighted samples)",
+    "fonts": "OS built-in Segoe UI / Consolas",
+    "outbound_telemetry": false,
+    "offline_capable": true
+  }
+}

@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+dist/
+*.user
+*.suo
+*.db-wal
+*.db-shm
+*.bak
+.godot/
+Discovery.Godot/.godot/
+artifacts/
+TestResults/
+src/Discovery.Installer/payload.zip
+*.zip
+.env
+.env.*

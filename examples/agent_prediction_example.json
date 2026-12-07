@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "action_id": "action_004",
+  "agent_id": "blind_student_01",
+  "kind": "commit_prediction",
+  "arguments": {
+    "hypothesis_id": "hyp_sqrt_l",
+    "test_plan_id": "plan_003",
+    "predictions": [
+      {
+        "x": {
+          "value": 1.4,
+          "unit": "m"
+        },
+        "y_predicted": {
+          "value": 2.375,
+          "unit": "s"
+        }
+      }
+    ]
+  },
+  "reason_short": "Проверяю степенную зависимость на ранее не измеренной длине; прогноз фиксируется до открытия показаний.",
+  "causal_data_ids": [
+    "obs_0001",
+    "obs_0002"
+  ],
+  "budget_impact": 3.0,
+  "permission_scope": "experiment"
+}

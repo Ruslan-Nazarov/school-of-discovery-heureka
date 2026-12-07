@@ -1,0 +1,25 @@
+; Engine configuration file.
+; Generated for Godot 4.7.2 .NET (Compatibility renderer fallback enabled).
+config_version=5
+
+[application]
+
+config/name="Школа открытий (School of Discovery)"
+config/version="1.0.0"
+run/main_scene="res://Scenes/Workshop.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1366
+window/size/viewport_height=768
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="Discovery.Godot"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

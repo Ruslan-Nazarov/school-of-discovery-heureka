@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Researcher permitted action",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "action_id",
+    "agent_id",
+    "kind",
+    "arguments",
+    "reason_short",
+    "causal_data_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_.:-]+$"
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_.:-]+$"
+    },
+    "kind": {
+      "enum": [
+        "inspect_instruments",
+        "inspect_data",
+        "propose_hypothesis",
+        "commit_prediction",
+        "plan_experiment",
+        "request_experiment",
+        "summarize_evidence",
+        "write_notebook",
+        "stop_and_report"
+      ]
+    },
+    "arguments": {
+      "type": "object"
+    },
+    "reason_short": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 1000
+    },
+    "causal_data_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "uniqueItems": true
+    },
+    "budget_impact": {
+      "type": "number",
+      "minimum": 0
+    },
+    "permission_scope": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "commit_prediction"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "arguments": {
+            "type": "object",
+            "required": [
+              "hypothesis_id",
+              "test_plan_id",
+              "predictions"
+            ],
+            "properties": {
+              "hypothesis_id": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 128,
+                "pattern": "^[a-zA-Z0-9_.:-]+$"
+              },
+              "test_plan_id": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 128,
+                "pattern": "^[a-zA-Z0-9_.:-]+$"
+              },
+              "predictions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "x",
+                    "y_predicted"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "value",
+                        "unit"
+                      ],
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "standard_uncertainty": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "method": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "y_predicted": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "value",
+                        "unit"
+                      ],
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "standard_uncertainty": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "method": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "request_experiment"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "arguments": {
+            "type": "object",
+            "required": [
+              "plan_id",
+              "instrument_ids"
+            ],
+            "properties": {
+              "plan_id": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 128,
+                "pattern": "^[a-zA-Z0-9_.:-]+$"
+              },
+              "instrument_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 128,
+                  "pattern": "^[a-zA-Z0-9_.:-]+$"
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

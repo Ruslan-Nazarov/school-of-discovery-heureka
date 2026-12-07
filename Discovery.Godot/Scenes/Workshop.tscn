@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://workshop_main_scene"]
+
+[ext_resource type="Script" path="res://Scripts/GodotWorkshopBridge.cs" id="1_bridge"]
+
+[node name="WorkshopRoot" type="Node3D"]
+script = ExtResource("1_bridge")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 1.8, 3.2)
+projection = 1
+size = 3.5
+
+[node name="LaboratoryLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 2, 4, 2)
+
+[node name="PendulumPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

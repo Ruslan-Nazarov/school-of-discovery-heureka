@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "E01_pendulum_1600",
+  "title_ru": "Период маятника",
+  "title_en": "Pendulum period",
+  "era_year": 1600,
+  "strict_history": true,
+  "scientific_model_id": "nonlinear_pendulum_v1",
+  "question_ru": "Как зависят колебания маятника от длины, массы и угла?",
+  "apparatus_catalog_ids": [
+    "pendulum_stand",
+    "weighted_bob",
+    "period_timer",
+    "measuring_ruler"
+  ],
+  "controllable_variables": [
+    {
+      "name": "length",
+      "unit": "m",
+      "minimum": 0.2,
+      "maximum": 3.0,
+      "default": 1.0
+    },
+    {
+      "name": "mass",
+      "unit": "kg",
+      "minimum": 0.02,
+      "maximum": 5,
+      "default": 0.5
+    },
+    {
+      "name": "angle",
+      "unit": "deg",
+      "minimum": 2,
+      "maximum": 80,
+      "default": 5
+    }
+  ],
+  "measurable_variables": [
+    {
+      "name": "period",
+      "unit": "s"
+    },
+    {
+      "name": "angular_position",
+      "unit": "rad"
+    }
+  ],
+  "source_refs": [
+    {
+      "url": "https://galileo.library.rice.edu/sci/instruments/pendulum.html",
+      "evidence_level": "academic",
+      "claim": "Historical pendulum context, amplitude caveat"
+    },
+    {
+      "url": "https://plato.stanford.edu/archives/spr2026/entries/galileo/",
+      "evidence_level": "academic",
+      "claim": "Galileo research time context"
+    }
+  ],
+  "assumptions": [
+    "Математическая скрытая модель: точечный груз, невесомый нерастяжимый подвес",
+    "Углы и единицы в UI нормализуются перед расчетом",
+    "Эпоха ограничивает доступные приборы, не физику"
+  ],
+  "validation": {
+    "out_of_sample": true,
+    "minimum_alternatives": 2,
+    "minimum_repeats": 3
+  },
+  "availability_notes": "Конкретный прибор и шкала времени требуют исторической проверки; при неуверенности использовать реконструкцию"
+}

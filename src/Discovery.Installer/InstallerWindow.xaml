@@ -1,0 +1,19 @@
+<Window x:Class="Discovery.Installer.InstallerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Установка — Школа открытий 1.0"
+        Width="560" Height="360" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Background="#22282D" Foreground="#F2EDE3">
+    <StackPanel Margin="22">
+        <TextBlock Text="ШКОЛА ОТКРЫТИЙ" FontSize="22" FontWeight="Bold" Foreground="#EF8B2C" />
+        <TextBlock Text="Автономный установщик Windows x64 (без SDK и внешних зависимостей)" Foreground="#C8D6E0" Margin="0,4,0,14" />
+        <TextBlock Text="Папка установки:" Margin="0,4" />
+        <TextBox x:Name="InstallDirBox" Height="32" Padding="6,4" Background="#161A1E" Foreground="#F2EDE3" />
+        <TextBlock x:Name="StatusText" Text="Готов к установке. Пользовательские проекты в AppData сохраняются при удалении." TextWrapping="Wrap" Margin="0,12" Foreground="#F2EDE3" />
+        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+            <Button x:Name="InstallBtn" Content="Установить" Click="Install_Click" Background="#EF8B2C" Foreground="#22282D" FontWeight="Bold" Padding="18,8" />
+            <Button x:Name="LaunchBtn" Content="Запустить приложение" Click="Launch_Click" Visibility="Collapsed" Margin="10,0,0,0" Padding="14,8" />
+            <Button Content="Закрыть" Click="Close_Click" Margin="10,0,0,0" Padding="14,8" />
+        </StackPanel>
+    </StackPanel>
+</Window>

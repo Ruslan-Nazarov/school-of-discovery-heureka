@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Discovery.Domain\Discovery.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.Physics\Discovery.Physics.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.Instruments\Discovery.Instruments.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.DiscoveryEngine\Discovery.DiscoveryEngine.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.History\Discovery.History.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.Content\Discovery.Content.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.Agents\Discovery.Agents.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.Persistence\Discovery.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.Exports\Discovery.Exports.csproj" />
+    <ProjectReference Include="..\..\src\Discovery.Desktop\Discovery.Desktop.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scientific evidence and discovery record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "claim",
+    "author_id",
+    "supporting_ids",
+    "limitations",
+    "created_at",
+    "confidence_type"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_.:-]+$"
+    },
+    "kind": {
+      "enum": [
+        "historical_fact",
+        "simulated_measurement",
+        "model_prediction",
+        "algorithmic_hypothesis",
+        "LLM_opinion",
+        "user_hypothesis",
+        "discovery_claim"
+      ]
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 8
+    },
+    "author_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_.:-]+$"
+    },
+    "supporting_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      }
+    },
+    "contradicting_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 128,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "confidence_type": {
+      "enum": [
+        "unknown",
+        "tentative",
+        "supported",
+        "strong_in_model",
+        "inconclusive"
+      ]
+    },
+    "model_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "source_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "precommitted_prediction_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "assistance_sources": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "user",
+          "offline_agent",
+          "llm",
+          "history_card",
+          "none"
+        ]
+      }
+    }
+  }
+}

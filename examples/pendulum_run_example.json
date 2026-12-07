@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "id": "run_example_001",
+  "scenario_id": "E01_pendulum_1600",
+  "physics_model_version": "1.0.0",
+  "seed": 101,
+  "config": {
+    "length": {
+      "value": 1.0,
+      "unit": "m"
+    },
+    "gravity": {
+      "value": 9.80665,
+      "unit": "m/s^2"
+    },
+    "angle": {
+      "value": 3,
+      "unit": "deg"
+    }
+  },
+  "instrument": {
+    "id": "clock_17c_reconstruction_01",
+    "calibration_id": "calib_0007",
+    "sigma_random": {
+      "value": 0.01,
+      "unit": "s"
+    },
+    "bias_model": "additive"
+  },
+  "observations": [
+    {
+      "id": "obs_0001",
+      "timestamp_index": 1,
+      "quantity": "period",
+      "instrument_id": "clock_17c_reconstruction_01",
+      "observed": {
+        "value": 2.011,
+        "unit": "s",
+        "standard_uncertainty": 0.01,
+        "method": "simulation+instrument"
+      },
+      "provenance_id": "event_001"
+    },
+    {
+      "id": "obs_0002",
+      "timestamp_index": 2,
+      "quantity": "period",
+      "instrument_id": "clock_17c_reconstruction_01",
+      "observed": {
+        "value": 1.998,
+        "unit": "s",
+        "standard_uncertainty": 0.01,
+        "method": "simulation+instrument"
+      },
+      "provenance_id": "event_002"
+    }
+  ],
+  "status": "completed",
+  "warnings": [
+    "Sample measurements are illustrative test fixture values, not sourced historical measurements."
+  ]
+}
