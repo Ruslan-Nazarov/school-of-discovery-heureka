@@ -115,6 +115,8 @@ dotnet run --project src/Discovery.Desktop
 
 ---
 
-## Licensing & Third-Party Notices
+## License & Third-Party Notices
 
-Third-party software components and licenses are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [SBOM.json](SBOM.json). No root `LICENSE` file is included pending author license selection.
+**All Rights Reserved** — Copyright (c) 2026 Ruslan Nazarov ([LICENSE](LICENSE)).
+
+This proprietary notice does not apply to third-party libraries, runtimes, or components, which remain governed by their own respective licenses as documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [SBOM.json](SBOM.json).

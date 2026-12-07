@@ -1,0 +1,14 @@
+Copyright (c) 2026 Ruslan Nazarov. All Rights Reserved.
+
+All source code, documentation, specifications, and original procedural assets
+in this repository are the proprietary intellectual property of Ruslan Nazarov.
+No license is granted to copy, modify, distribute, sublicense, or use this
+software or its documentation, in whole or in part, without prior written
+permission from the copyright holder.
+
+Third-Party Components:
+This All Rights Reserved notice does NOT extend to third-party libraries,
+runtimes, or components used or referenced by this project (such as .NET,
+Microsoft.Data.Sqlite, SQLitePCLRaw, Godot .NET SDK, xUnit, etc.). Each
+third-party component remains governed by its own respective license terms as
+documented in THIRD_PARTY_NOTICES.md and SBOM.json.
